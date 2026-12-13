@@ -1,6 +1,22 @@
 import os
 from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
+from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo # Доимпортируем классы для инлайн-кнопки и ссылки Mini App
+
+MINI_APP_URL = "https://ВАШ_НИК.github.io/ВАШ_РЕПОЗИТОРИЙ/" # Записываем сюда HTTPS-адрес твоего index.html
+
+async def player_command(update: Update, context: ContextTypes.DEFAULT_TYPE): # Создаём команду /player для запуска плеера
+    keyboard = [ # Создаём список рядов инлайн-кнопок
+        [InlineKeyboardButton("🎬 Открыть плеер", web_app=WebAppInfo(url=MINI_APP_URL))] # Кнопка, которая откроет Mini App внутри Telegram
+    ] # Закрываем список рядов кнопок
+    reply_markup = InlineKeyboardMarkup(keyboard) # Упаковываем кнопки в инлайн-клавиатуру под сообщением
+    await update.message.reply_text( # Отправляем сообщение пользователю
+        "Запускай совместный плеер:", # Текст сообщения над кнопкой
+        reply_markup=reply_markup # Прикрепляем инлайн-кнопку к сообщению
+    ) # Завершаем отправку сообщения
+
+# И в месте, где у тебя регистрируются обработчики (application.add_handler(...)), добавь строку ниже:
+# application.add_handler(CommandHandler("player", player_command)) # Регистрируем команду /player в приложении бота
 
 import ai_chat
 import rpg_game
